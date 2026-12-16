@@ -1,0 +1,205 @@
+:root {
+  color-scheme: light;
+
+  /* Light Theme Palette (Shopify / Apple / Stripe inspired) */
+  --nx-bg: #f7f7f4;
+  --nx-surface: #ffffff;
+  --nx-surface-alt: #f1f1ec;
+  --nx-surface-hover: #eaeae4;
+
+  /* Sidebar */
+  --nx-sidebar: #171a22;
+  --nx-sidebar-border: #242936;
+  --nx-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --nx-sidebar-active: rgba(99, 91, 219, 0.22);
+  --nx-sidebar-active-border: #635bdb;
+  --nx-sidebar-focus: #8e88ff;
+  --nx-sidebar-surface: rgba(255, 255, 255, 0.04);
+  --nx-sidebar-surface-subtle: rgba(255, 255, 255, 0.03);
+  --nx-sidebar-surface-border: rgba(255, 255, 255, 0.08);
+  --nx-sidebar-text: #f9fafb;
+  --nx-sidebar-text-strong: #f3f4f6;
+  --nx-sidebar-muted: #9ca3af;
+
+  /* Brand & Status Accents */
+  --nx-primary: #635bdb;
+  --nx-primary-hover: #5249c9;
+  --nx-primary-solid: #635bdb;
+  --nx-primary-solid-hover: #5249c9;
+  --nx-primary-soft: rgba(99, 91, 219, 0.09);
+  --nx-primary-border: rgba(99, 91, 219, 0.28);
+  --nx-primary-ring: rgba(99, 91, 219, 0.16);
+  --nx-primary-shadow: rgba(99, 91, 219, 0.22);
+  --nx-on-primary: #ffffff;
+
+  --nx-success: #16a085;
+  --nx-success-text: #0f766e;
+  --nx-success-soft: rgba(22, 160, 133, 0.09);
+  --nx-success-border: rgba(22, 160, 133, 0.28);
+
+  --nx-warning: #d97706;
+  --nx-warning-text: #b45309;
+  --nx-warning-soft: rgba(217, 119, 6, 0.09);
+  --nx-warning-border: rgba(217, 119, 6, 0.28);
+
+  --nx-danger: #dc2626;
+  --nx-danger-text: #b91c1c;
+  --nx-danger-soft: rgba(220, 38, 38, 0.08);
+  --nx-danger-border: rgba(220, 38, 38, 0.26);
+
+  --nx-info: #0284c7;
+  --nx-info-soft: rgba(2, 132, 199, 0.09);
+  --nx-info-border: rgba(2, 132, 199, 0.26);
+
+  --nx-neutral-text: #374151;
+  --nx-neutral-bg: #f1f1ec;
+
+  /* Text & Borders */
+  --nx-text: #171a22;
+  --nx-text-secondary: #4b5563;
+  --nx-muted: #59606d;
+
+  --nx-border: #e5e5df;
+  --nx-border-subtle: #eeeeea;
+  --nx-border-strong: #d0d0c8;
+
+  /* Component Surfaces */
+  --nx-topbar-bg: #ffffff;
+  --nx-backdrop: rgba(15, 17, 23, 0.45);
+  --nx-media-bg: #f1f1ec;
+  --nx-media-tag-bg: rgba(23, 26, 34, 0.78);
+  --nx-media-tag-text: #ffffff;
+  --nx-chat-bg: #f7f7f4;
+  --nx-skeleton-from: #eaeae4;
+  --nx-skeleton-mid: #f1f1ec;
+  --nx-table-row-hover: #f7f7f4;
+
+  /* Chart Tokens */
+  --nx-chart-text: #171a22;
+  --nx-chart-muted: #59606d;
+  --nx-chart-grid: #eeeeea;
+  --nx-chart-line: #e5e5df;
+  --nx-chart-hover-bg: #ffffff;
+  --nx-chart-hover-border: #d0d0c8;
+  --nx-chart-fill: rgba(99, 91, 219, 0.1);
+  --nx-chart-heatmap-low: #f1f1ec;
+  --nx-chart-heatmap-mid: #a5a0f0;
+  --nx-chart-heatmap-high: #5249c9;
+  --nx-chart-heatmap-text-low: #171a22;
+  --nx-chart-heatmap-text-high: #ffffff;
+
+  /* Typography */
+  --nx-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --nx-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --nx-text-xs: 0.75rem;
+  --nx-text-sm: 0.8125rem;
+  --nx-text-base: 0.9375rem;
+  --nx-text-md: 1rem;
+  --nx-text-lg: 1.25rem;
+  --nx-text-xl: 1.5rem;
+
+  /* Spacing & Layout (4px base grid) */
+  --nx-sidebar-width: 248px;
+  --nx-topbar-height: 56px;
+  --nx-space-1: 4px;
+  --nx-space-2: 8px;
+  --nx-space-3: 12px;
+  --nx-space-4: 16px;
+  --nx-space-5: 20px;
+  --nx-space-6: 24px;
+  --nx-space-8: 32px;
+
+  /* Radii & Elevation */
+  --nx-radius-sm: 6px;
+  --nx-radius: 8px;
+  --nx-radius-lg: 10px;
+  --nx-shadow-xs: 0 1px 1px rgba(23, 26, 34, 0.03);
+  --nx-shadow-sm: 0 1px 2px rgba(23, 26, 34, 0.04);
+  --nx-shadow-md: 0 4px 12px rgba(23, 26, 34, 0.07);
+  --nx-shadow-hover: 0 6px 18px rgba(23, 26, 34, 0.08);
+
+  /* Transitions */
+  --nx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --nx-duration: 180ms;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --nx-bg: #0f1117;
+  --nx-surface: #171a22;
+  --nx-surface-alt: #1e222d;
+  --nx-surface-hover: #252a37;
+
+  --nx-sidebar: #111319;
+  --nx-sidebar-border: #1e222d;
+  --nx-sidebar-active: rgba(122, 115, 255, 0.2);
+  --nx-sidebar-active-border: #7a73ff;
+
+  --nx-primary: #7a73ff;
+  --nx-primary-hover: #8e88ff;
+  --nx-primary-solid: #5b53d6;
+  --nx-primary-solid-hover: #4e46c8;
+  --nx-primary-soft: rgba(122, 115, 255, 0.14);
+  --nx-primary-border: rgba(122, 115, 255, 0.34);
+  --nx-primary-ring: rgba(122, 115, 255, 0.25);
+  --nx-primary-shadow: rgba(122, 115, 255, 0.25);
+
+  --nx-success: #2dd4bf;
+  --nx-success-text: #5eead4;
+  --nx-success-soft: rgba(45, 212, 191, 0.12);
+  --nx-success-border: rgba(45, 212, 191, 0.3);
+
+  --nx-warning: #f59e0b;
+  --nx-warning-text: #fbbf24;
+  --nx-warning-soft: rgba(245, 158, 11, 0.12);
+  --nx-warning-border: rgba(245, 158, 11, 0.3);
+
+  --nx-danger: #f87171;
+  --nx-danger-text: #fca5a5;
+  --nx-danger-soft: rgba(248, 113, 113, 0.12);
+  --nx-danger-border: rgba(248, 113, 113, 0.3);
+
+  --nx-info: #38bdf8;
+  --nx-info-soft: rgba(56, 189, 248, 0.12);
+  --nx-info-border: rgba(56, 189, 248, 0.3);
+
+  --nx-neutral-text: #d1d5db;
+  --nx-neutral-bg: #1e222d;
+
+  --nx-text: #f3f4f6;
+  --nx-text-secondary: #b4bac6;
+  --nx-muted: #8b93a3;
+
+  --nx-border: #2a2f3d;
+  --nx-border-subtle: #222634;
+  --nx-border-strong: #3b4254;
+
+  --nx-topbar-bg: #171a22;
+  --nx-backdrop: rgba(0, 0, 0, 0.62);
+  --nx-media-bg: #1e222d;
+  --nx-media-tag-bg: rgba(15, 17, 23, 0.84);
+  --nx-media-tag-text: #f3f4f6;
+  --nx-chat-bg: #13161e;
+  --nx-skeleton-from: #1e222d;
+  --nx-skeleton-mid: #252a37;
+  --nx-table-row-hover: #1e222d;
+
+  --nx-chart-text: #f3f4f6;
+  --nx-chart-muted: #8b93a3;
+  --nx-chart-grid: #222634;
+  --nx-chart-line: #2a2f3d;
+  --nx-chart-hover-bg: #1e222d;
+  --nx-chart-hover-border: #3b4254;
+  --nx-chart-fill: rgba(122, 115, 255, 0.14);
+  --nx-chart-heatmap-low: #1e222d;
+  --nx-chart-heatmap-mid: #5b54c7;
+  --nx-chart-heatmap-high: #7a73ff;
+  --nx-chart-heatmap-text-low: #f3f4f6;
+  --nx-chart-heatmap-text-high: #ffffff;
+
+  --nx-shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.2);
+  --nx-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --nx-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.38);
+  --nx-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.45);
+}

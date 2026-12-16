@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="nxBg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191B26" />
+      <stop offset="55%" stop-color="#0B0C12" />
+      <stop offset="100%" stop-color="#050608" />
+    </linearGradient>
+    <linearGradient id="nxRim" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" />
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#7A73FF" stop-opacity="0.24" />
+    </linearGradient>
+    <linearGradient id="nxPrism" x1="18" y1="18" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8E88FF" />
+      <stop offset="52%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2DD4BF" />
+    </linearGradient>
+    <radialGradient id="nxGlow" cx="0.32" cy="0.25" r="0.72">
+      <stop offset="0%" stop-color="#7A73FF" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#7A73FF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Obsidian Glass Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#nxBg)" />
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#nxGlow)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="url(#nxRim)" stroke-width="1.5" />
+
+  <!-- Subtle Glass Prism Facet behind the N diagonal -->
+  <path
+    d="M20 45L44 19"
+    stroke="#FFFFFF"
+    stroke-opacity="0.16"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+
+  <!-- Crisp Geometric "N" Monogram -->
+  <path
+    d="M20 45V19L44 45V19"
+    stroke="url(#nxPrism)"
+    stroke-width="4.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Neural Recommendation Nodes -->
+  <circle cx="20" cy="19" r="2.7" fill="#FFFFFF" />
+  <circle cx="44" cy="45" r="2.7" fill="#2DD4BF" />
+  <circle cx="44" cy="19" r="2.7" fill="#38BDF8" />
+</svg>

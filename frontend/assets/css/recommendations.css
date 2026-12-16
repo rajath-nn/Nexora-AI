@@ -1,0 +1,270 @@
+/* Phase 10.4.2: Premium Recommendations Workspace */
+
+/* Configuration Toolbar */
+.nx-rec-toolbar-card {
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius);
+  padding: var(--nx-space-5);
+  box-shadow: var(--nx-shadow-sm);
+  margin-bottom: var(--nx-space-5);
+}
+
+.nx-rec-controls {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.15fr) minmax(280px, 1.45fr) auto;
+  gap: var(--nx-space-5);
+  align-items: end;
+}
+
+.nx-rec-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-3);
+  min-width: 0;
+}
+
+.nx-rec-group-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: var(--nx-muted);
+}
+
+.nx-rec-customer-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--nx-space-2);
+  align-items: end;
+}
+
+.nx-rec-customer-inputs.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.nx-rec-config-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--nx-space-3);
+}
+
+.nx-rec-actions-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--nx-space-2);
+}
+
+.nx-rec-actions-col .nx-btn-primary {
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+.nx-rec-mode-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--nx-radius-sm);
+  background: var(--nx-surface-alt);
+  border: 1px solid var(--nx-border);
+  width: 100%;
+}
+
+.nx-mode-btn {
+  flex: 1;
+  min-height: 34px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--nx-muted);
+  cursor: pointer;
+  transition: background-color var(--nx-duration) var(--nx-ease),
+    color var(--nx-duration) var(--nx-ease);
+}
+
+.nx-mode-btn:hover {
+  color: var(--nx-text);
+}
+
+.nx-mode-btn.is-active {
+  background: var(--nx-surface);
+  color: var(--nx-text);
+  box-shadow: var(--nx-shadow-sm);
+}
+
+.nx-mode-btn:focus-visible {
+  outline: 2px solid var(--nx-primary);
+  outline-offset: 2px;
+}
+
+/* Customer Profile Section */
+.nx-rec-profile-section {
+  margin-bottom: var(--nx-space-5);
+}
+
+.nx-rec-profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nx-space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--nx-space-3);
+}
+
+.nx-rec-profile-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--nx-space-2);
+  flex-wrap: wrap;
+}
+
+.nx-rec-profile-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--nx-text);
+  margin: 0;
+}
+
+.nx-rec-profile-section .nx-stat-strip {
+  margin-bottom: var(--nx-space-3);
+}
+
+/* Featured Top 3 Cards */
+.nx-rec-results-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-4);
+}
+
+.nx-rec-featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--nx-space-4);
+}
+
+.nx-product-card {
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius);
+  padding: var(--nx-space-4);
+  box-shadow: var(--nx-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  transition: border-color var(--nx-duration) var(--nx-ease),
+    box-shadow var(--nx-duration) var(--nx-ease),
+    transform var(--nx-duration) var(--nx-ease);
+}
+
+.nx-product-card:hover {
+  border-color: var(--nx-border-strong);
+  box-shadow: var(--nx-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.nx-product-media-stage {
+  aspect-ratio: 4 / 3;
+  background: var(--nx-surface-alt);
+  border: 1px solid var(--nx-border-subtle);
+  margin-bottom: 2px;
+}
+
+.nx-product-media-stage .nx-product-img {
+  object-fit: contain;
+  padding: 8px;
+}
+
+.nx-product-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nx-product-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--nx-text);
+  line-height: 1.35;
+}
+
+.nx-product-reason {
+  font-size: 0.8rem;
+  color: var(--nx-muted);
+  line-height: 1.4;
+}
+
+.nx-product-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--nx-border-subtle);
+}
+
+.nx-product-metric-label {
+  font-size: 0.72rem;
+  color: var(--nx-muted);
+}
+
+.nx-product-metric-val {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--nx-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.nx-rec-remaining-head {
+  margin-top: var(--nx-space-2);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .nx-rec-controls {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .nx-rec-actions-col {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--nx-space-3);
+    border-top: 1px solid var(--nx-border-subtle);
+  }
+}
+
+@media (max-width: 1024px) {
+  .nx-rec-featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .nx-rec-toolbar-card {
+    padding: var(--nx-space-4);
+  }
+
+  .nx-rec-controls,
+  .nx-rec-featured,
+  .nx-rec-config-grid,
+  .nx-rec-customer-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .nx-rec-actions-col {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nx-mode-btn {
+    min-height: 40px;
+  }
+}

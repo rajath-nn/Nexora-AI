@@ -1,0 +1,74 @@
+.nx-ab-forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--nx-space-5);
+  margin-top: var(--nx-space-4);
+  align-items: start;
+}
+
+.nx-ab-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-3);
+}
+
+.nx-ab-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--nx-space-3);
+}
+
+.nx-ab-event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--nx-space-3);
+  align-items: end;
+}
+
+.nx-ab-event-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nx-space-3);
+  flex-wrap: wrap;
+  padding-top: var(--nx-space-2);
+}
+
+.nx-ab-filter-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--nx-space-4);
+  flex-wrap: wrap;
+}
+
+.nx-ab-filter-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: var(--nx-space-4);
+  flex: 1;
+}
+
+.nx-ab-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: var(--nx-space-3) 0;
+}
+
+@media (max-width: 1024px) {
+  .nx-ab-forms {
+    grid-template-columns: 1fr;
+  }
+  .nx-ab-event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .nx-ab-two-col,
+  .nx-ab-event-grid,
+  .nx-ab-filter-controls {
+    grid-template-columns: 1fr;
+  }
+}

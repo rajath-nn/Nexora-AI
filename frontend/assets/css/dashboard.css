@@ -1,0 +1,155 @@
+.nx-dash-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-5);
+}
+
+/* Best Model Benchmark Callout */
+.nx-benchmark-card {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.15fr) minmax(0, 1.85fr);
+  gap: var(--nx-space-5);
+  align-items: center;
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-top: 2px solid var(--nx-primary);
+  border-radius: var(--nx-radius);
+  padding: var(--nx-space-5);
+  box-shadow: var(--nx-shadow-sm);
+  margin-bottom: var(--nx-space-5);
+}
+
+.nx-benchmark-lead {
+  min-width: 0;
+  padding-right: var(--nx-space-5);
+  border-right: 1px solid var(--nx-border);
+}
+
+.nx-benchmark-overline {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: var(--nx-muted);
+  margin-bottom: var(--nx-space-2);
+}
+
+.nx-benchmark-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--nx-space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--nx-space-2);
+}
+
+.nx-benchmark-model {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--nx-text);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.nx-benchmark-desc {
+  font-size: var(--nx-text-sm);
+  color: var(--nx-text-secondary);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.nx-benchmark-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--nx-space-4);
+}
+
+.nx-benchmark-metric {
+  background: var(--nx-surface-alt);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius-sm);
+  padding: var(--nx-space-3) var(--nx-space-4);
+  min-width: 0;
+  transition: border-color var(--nx-duration) var(--nx-ease),
+    background-color var(--nx-duration) var(--nx-ease);
+}
+
+.nx-benchmark-metric:hover {
+  border-color: var(--nx-border-strong);
+  background: var(--nx-surface);
+}
+
+.nx-benchmark-metric-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--nx-muted);
+  margin-bottom: 4px;
+}
+
+.nx-benchmark-metric-value {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--nx-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.nx-benchmark-metric-help {
+  margin-top: 4px;
+  font-size: 0.74rem;
+  color: var(--nx-muted);
+  line-height: 1.35;
+}
+
+/* Row 2 Balance (Country Bar + Top Products Table) */
+.nx-dash-row-balanced {
+  align-items: stretch;
+}
+
+.nx-dash-row-balanced .nx-chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.nx-dash-row-balanced .nx-chart-canvas {
+  flex: 1;
+}
+
+.nx-dash-products-card .nx-table-wrap {
+  margin-top: var(--nx-space-2);
+}
+
+.nx-dash-products-card .nx-table th,
+.nx-dash-products-card .nx-table td {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.nx-context-note {
+  margin-top: var(--nx-space-4);
+}
+
+@media (max-width: 1024px) {
+  .nx-benchmark-card {
+    grid-template-columns: 1fr;
+    gap: var(--nx-space-4);
+  }
+
+  .nx-benchmark-lead {
+    padding-right: 0;
+    padding-bottom: var(--nx-space-4);
+    border-right: none;
+    border-bottom: 1px solid var(--nx-border);
+  }
+}
+
+@media (max-width: 640px) {
+  .nx-benchmark-card {
+    padding: var(--nx-space-4);
+  }
+
+  .nx-benchmark-metrics {
+    grid-template-columns: 1fr;
+    gap: var(--nx-space-3);
+  }
+}

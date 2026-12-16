@@ -1,0 +1,616 @@
+/*
+ * NEXORA AI — Premium Motion Layer (dark-first)
+ * React-Bits-style effects ported to vanilla CSS/JS: Aurora orbs, grain,
+ * spotlight borders, tilt/magnetic affordances, blur-text reveals, marquee,
+ * shiny text, scroll progress. Loaded last so it layers over liquid-glass.css.
+ * All motion is disabled under prefers-reduced-motion, and nothing is hidden
+ * by CSS alone — reveal initial states are applied by premium-motion.js.
+ */
+
+:root {
+  --nx-glow-primary: rgba(122, 115, 255, 0.45);
+  --nx-glow-cyan: rgba(56, 189, 248, 0.35);
+  --nx-hero-gradient: linear-gradient(92deg, #a5a0ff 0%, #38bdf8 48%, #2dd4bf 100%);
+  --nx-display-font: 'Space Grotesk', 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+}
+
+[data-theme='light'] {
+  --nx-glow-primary: rgba(99, 91, 219, 0.28);
+  --nx-glow-cyan: rgba(2, 132, 199, 0.22);
+  --nx-hero-gradient: linear-gradient(92deg, #5249c9 0%, #0284c7 52%, #0f766e 100%);
+}
+
+/* ---------- Scroll progress ---------- */
+#nx-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 80;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #7a73ff, #38bdf8, #2dd4bf);
+  box-shadow: 0 0 12px var(--nx-glow-cyan);
+  pointer-events: none;
+}
+
+/* ---------- Aurora orbs + film grain ---------- */
+.nx-orb-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.nx-orb {
+  position: absolute;
+  border-radius: 50%;
+  /* No filter: blur here — the radial gradients are already feathered, and a
+     70px blur on a viewport-sized animating layer forces a full repaint
+     every frame (major scroll-lag source). Transform-only drift instead. */
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.nx-orb-a {
+  width: 44vw;
+  height: 44vw;
+  left: -12vw;
+  top: -18vw;
+  background: radial-gradient(circle, rgba(122, 115, 255, 0.5), transparent 65%);
+  animation: nxOrbDrift 26s ease-in-out infinite alternate;
+}
+
+.nx-orb-b {
+  width: 38vw;
+  height: 38vw;
+  right: -10vw;
+  top: 6vh;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.38), transparent 65%);
+  animation: nxOrbDrift 32s ease-in-out infinite alternate-reverse;
+}
+
+.nx-orb-c {
+  width: 34vw;
+  height: 34vw;
+  left: 34vw;
+  bottom: -16vw;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.3), transparent 65%);
+  animation: nxOrbDrift 38s ease-in-out infinite alternate;
+}
+
+[data-theme='light'] .nx-orb {
+  opacity: 0.35;
+}
+
+@keyframes nxOrbDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(4vw, 3vh, 0) scale(1.12); }
+}
+
+.nx-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+[data-theme='light'] .nx-grain {
+  opacity: 0.035;
+}
+
+.nx-shell {
+  z-index: 3;
+}
+
+::selection {
+  background: rgba(122, 115, 255, 0.45);
+  color: #ffffff;
+}
+
+/* Slim themed scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(122, 115, 255, 0.45) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(122, 115, 255, 0.55), rgba(56, 189, 248, 0.45));
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Lenis smooth-scroll recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- Display typography ---------- */
+.nx-page-title,
+.nx-hero-title,
+.nx-benchmark-model {
+  font-family: var(--nx-display-font);
+}
+
+.nx-header-card {
+  border-bottom: none;
+}
+
+.nx-page-title {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+/* BlurText word spans (created by components.js / dashboard.js) */
+.nx-blur-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.nx-blur-word-space {
+  display: inline-block;
+  width: 0.32em;
+}
+
+/* Shiny / gradient accent text (React Bits ShinyText-style) */
+.nx-shiny-text {
+  background: var(--nx-hero-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% 100%;
+  animation: nxShinyShift 6s ease-in-out infinite alternate;
+}
+
+@keyframes nxShinyShift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* ---------- Hero (dashboard) ---------- */
+.nx-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--lg-surface-border-outer, rgba(255, 255, 255, 0.11));
+  background:
+    linear-gradient(135deg, rgba(122, 115, 255, 0.14), rgba(56, 189, 248, 0.05) 45%, rgba(45, 212, 191, 0.1)),
+    var(--lg-surface-bg, rgba(13, 15, 22, 0.6));
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top, rgba(255, 255, 255, 0.2)),
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(122, 115, 255, 0.12);
+  padding: clamp(22px, 4vw, 40px);
+  margin-bottom: var(--nx-space-5);
+  isolation: isolate;
+}
+
+.nx-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 70% at 88% 30%, rgba(56, 189, 248, 0.16), transparent 65%),
+    radial-gradient(ellipse 45% 60% at 8% 90%, rgba(45, 212, 191, 0.12), transparent 65%);
+}
+
+/* Wrapper gives the canvas a definite containing-block height (a replaced
+   element's %/stretch height against an auto-height hero resolves to its
+   intrinsic aspect ratio instead — see hero3d sizing). */
+.nx-hero-canvas-wrap {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nx-hero-canvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(56%, 620px);
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0.95;
+  -webkit-mask-image: radial-gradient(ellipse 78% 88% at 62% 50%, #000 55%, transparent 98%);
+  mask-image: radial-gradient(ellipse 78% 88% at 62% 50%, #000 55%, transparent 98%);
+}
+
+.nx-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  min-width: 0;
+}
+
+.nx-hero-badge {
+  margin-bottom: var(--nx-space-4);
+}
+
+.nx-hero-title {
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--nx-text);
+  margin: 0 0 var(--nx-space-3);
+}
+
+.nx-hero-sub {
+  font-size: var(--nx-text-base);
+  line-height: 1.6;
+  color: var(--nx-text-secondary);
+  max-width: 56ch;
+  margin: 0 0 var(--nx-space-5);
+}
+
+.nx-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nx-space-3);
+  margin-bottom: var(--nx-space-5);
+}
+
+.nx-hero-ctas .nx-btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.nx-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nx-hero-chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  color: var(--nx-text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--lg-surface-border-outer, rgba(255, 255, 255, 0.11));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+[data-theme='light'] .nx-hero-chip {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+@media (max-width: 820px) {
+  .nx-hero-canvas {
+    width: 100%;
+    opacity: 0.55;
+  }
+
+  .nx-hero-copy {
+    max-width: 100%;
+  }
+}
+
+/* ---------- Marquee (React Bits Marquee-style) ---------- */
+.nx-marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--nx-border-subtle);
+  border-bottom: 1px solid var(--nx-border-subtle);
+  margin-bottom: var(--nx-space-5);
+  padding: 10px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.nx-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: nxMarquee 30s linear infinite;
+  will-change: transform;
+}
+
+.nx-marquee:hover .nx-marquee-track {
+  animation-play-state: paused;
+}
+
+.nx-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  font-family: var(--nx-display-font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--nx-muted);
+}
+
+.nx-marquee-sep {
+  color: #38bdf8;
+  font-size: 0.62rem;
+}
+
+@keyframes nxMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Spotlight cards (React Bits SpotlightCard-style) ---------- */
+.nx-spotlight {
+  position: relative;
+}
+
+.nx-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    340px circle at var(--nx-mx, 50%) var(--nx-my, 50%),
+    rgba(122, 115, 255, 0.16),
+    rgba(56, 189, 248, 0.07) 42%,
+    transparent 68%
+  );
+}
+
+.nx-spotlight:hover::before {
+  opacity: 1;
+}
+
+.nx-spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* The hero canvas wrapper must stay absolutely positioned (stretch panel),
+   not lifted into normal flow by the spotlight child rule above. */
+.nx-spotlight > .nx-hero-canvas-wrap {
+  position: absolute;
+}
+
+.nx-product-card .nx-product-media,
+.nx-product-card .nx-product-title {
+  z-index: 1;
+}
+
+/* Tilt cards: transform handled by JS (gsap.quickTo), perspective set there too */
+.nx-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Magnetic buttons get a springy return via GSAP; keep a CSS lift as fallback */
+.nx-magnetic {
+  will-change: transform;
+}
+
+/* Gradient border glow on the benchmark callout */
+.nx-benchmark-card {
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top, rgba(255, 255, 255, 0.2)),
+    0 18px 48px rgba(0, 0, 0, 0.4),
+    0 0 32px rgba(122, 115, 255, 0.1);
+}
+
+.nx-benchmark-metric-value,
+.nx-stat-value,
+.nx-kpi-value {
+  font-family: var(--nx-display-font);
+}
+
+/* Tables + stat cells inherit display font for numbers via tabular nums already set */
+
+/* ---------- Reveal fallback (used when GSAP CDN is unreachable) ---------- */
+/* Transform + opacity only: animating `filter: blur()` on large cards forces
+   repaint of the whole card (incl. Plotly SVG) every frame — a scroll-jank
+   source. Compositor-only properties stay on the GPU fast path. */
+html.nx-io-motion [data-motion-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.nx-io-motion [data-motion-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* View root entrance: keep, but slightly richer than layout.css default */
+.nx-content > * {
+  animation: nxViewIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes nxViewIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Override liquid-glass.css entrance (loaded earlier): drop the filter blur
+   so KPI/product card entrances are compositor-only (transform/opacity). */
+@keyframes nxGlassEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Product cards: gentle lift + glow on hover (complements tilt) */
+.nx-product-card {
+  transition:
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nx-product-card:hover {
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top, rgba(255, 255, 255, 0.2)),
+    0 18px 44px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(122, 115, 255, 0.14);
+}
+
+/* Sidebar nav: active indicator dot sweep */
+.nx-nav-link {
+  position: relative;
+}
+
+.nx-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7a73ff, #38bdf8);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nx-nav-link:hover::after,
+.nx-nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Primary buttons: shine sweep */
+.nx-btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.nx-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 650ms ease;
+  pointer-events: none;
+}
+
+.nx-btn-primary:hover::after {
+  transform: translateX(120%);
+}
+
+/* ---------- Scroll performance: pause expensive paint while scrolling ----------
+   backdrop-filter forces the browser to re-blur everything beneath each glass
+   surface on every scroll frame (24 surfaces ≈ 3× viewport area here). While
+   the user is actively scrolling (html.nx-is-scrolling, toggled from JS with
+   a 140ms idle debounce) backdrop blur is dropped — the translucent glass
+   backgrounds remain, so the look barely changes — and ambient animations
+   pause. Blur returns automatically when scrolling stops. */
+html.nx-is-scrolling .nx-topbar,
+html.nx-is-scrolling .nx-sidebar,
+html.nx-is-scrolling .nx-sidebar-footer,
+html.nx-is-scrolling .nx-theme-switch,
+html.nx-is-scrolling .nx-badge,
+html.nx-is-scrolling .nx-status-pill,
+html.nx-is-scrolling .nx-card,
+html.nx-is-scrolling .nx-kpi-card,
+html.nx-is-scrolling .nx-chart-card,
+html.nx-is-scrolling .nx-benchmark-card,
+html.nx-is-scrolling .nx-product-card,
+html.nx-is-scrolling .nx-rec-toolbar-card,
+html.nx-is-scrolling .nx-chat-box,
+html.nx-is-scrolling .nx-table-wrap,
+html.nx-is-scrolling .nx-stat-strip,
+html.nx-is-scrolling .nx-hero,
+html.nx-is-scrolling .nx-banner,
+html.nx-is-scrolling .nx-details,
+html.nx-is-scrolling .nx-input,
+html.nx-is-scrolling .nx-select {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html.nx-is-scrolling .nx-orb,
+html.nx-is-scrolling .nx-marquee-track,
+html.nx-is-scrolling .nx-lg-ambient::before {
+  animation-play-state: paused;
+}
+
+/* Large chart/table surfaces sample the backdrop over the widest area;
+   a lighter blur keeps the glass look at a fraction of the paint cost. */
+.nx-chart-card,
+.nx-table-wrap {
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+}
+
+/* ---------- Reduced motion: everything rests, nothing hidden ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .nx-orb,
+  .nx-marquee-track,
+  .nx-shiny-text {
+    animation: none !important;
+  }
+
+  .nx-content > * {
+    animation: none;
+  }
+
+  html.nx-io-motion [data-motion-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .nx-spotlight::before,
+  .nx-btn-primary::after {
+    display: none;
+  }
+}

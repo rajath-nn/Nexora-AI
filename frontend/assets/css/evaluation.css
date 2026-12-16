@@ -1,0 +1,41 @@
+.nx-eval-section {
+  margin-bottom: var(--nx-space-6);
+}
+
+.nx-eval-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--nx-space-5);
+  margin-top: var(--nx-space-4);
+  align-items: start;
+}
+
+.nx-eval-method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--nx-space-5);
+}
+
+.nx-eval-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--nx-text-secondary);
+  line-height: 1.5;
+}
+
+.nx-eval-scope-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 1180px) {
+  .nx-eval-split,
+  .nx-eval-method-grid {
+    grid-template-columns: 1fr;
+  }
+}

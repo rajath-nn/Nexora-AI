@@ -1,0 +1,120 @@
+@media (max-width: 1200px) {
+  .nx-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .nx-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .nx-topbar {
+    padding: 0 var(--nx-space-5);
+  }
+
+  .nx-content {
+    padding: var(--nx-space-5);
+  }
+}
+
+@media (max-width: 768px) {
+  .nx-sidebar {
+    transform: translateX(-100%);
+    width: min(280px, 84vw);
+  }
+
+  .nx-sidebar.is-open {
+    transform: translateX(0);
+    box-shadow: var(--nx-shadow-md);
+  }
+
+  .nx-drawer-close {
+    display: inline-flex;
+  }
+
+  .nx-main-wrap {
+    margin-left: 0;
+  }
+
+  .nx-menu-btn {
+    display: inline-flex;
+  }
+
+  .nx-nav-link {
+    min-height: 44px;
+  }
+
+  .nx-theme-btn {
+    min-height: 36px;
+    padding: 4px 10px;
+  }
+
+  .nx-btn,
+  .nx-input,
+  .nx-select {
+    min-height: 44px;
+  }
+
+  .nx-topbar {
+    padding: 0 var(--nx-space-4);
+  }
+
+  .nx-content {
+    padding: var(--nx-space-4);
+  }
+
+  .nx-header-card {
+    padding-bottom: var(--nx-space-3);
+    margin-bottom: var(--nx-space-4);
+  }
+
+  .nx-page-title {
+    font-size: var(--nx-text-lg);
+  }
+}
+
+@media (max-width: 540px) {
+  .nx-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nx-kpi-value {
+    font-size: 1.2rem;
+  }
+
+  .nx-chart-canvas {
+    min-height: 300px;
+  }
+
+  .nx-breadcrumb-root,
+  .nx-breadcrumb-sep {
+    display: none;
+  }
+
+  .nx-theme-btn {
+    min-width: 36px;
+    padding: 4px 8px;
+  }
+
+  .nx-theme-btn span {
+    display: none;
+  }
+
+  .nx-topbar {
+    gap: var(--nx-space-2);
+  }
+
+  .nx-topbar-left {
+    gap: var(--nx-space-2);
+  }
+
+  #nx-health-pill {
+    padding: 6px 8px;
+    min-height: 32px;
+  }
+
+  #nx-health-text {
+    display: none;
+  }
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NEXORA AI — Predict. Personalize. Recommend. Optimize. Next-best-action recommendation engine with hybrid collaborative filtering, matrix factorization, TF-IDF retrieval, A/B testing and a catalog-grounded AI shopping assistant." />
+  <meta name="theme-color" content="#050608" />
+  <meta property="og:title" content="NEXORA AI | Commerce Intelligence Platform" />
+  <meta property="og:description" content="Personalized recommendations, next-best-action prediction and offline model evaluation on the UCI Online Retail dataset." />
+  <meta property="og:type" content="website" />
+  <title>NEXORA AI | Commerce Intelligence Platform</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/nexora-logo.svg" />
+  <script>
+    (function () {
+      var KEY = 'nexora_theme';
+      function resolve(pref) {
+        if (pref === 'light' || pref === 'dark') return pref;
+        try {
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+        } catch (e) {
+          return 'light';
+        }
+      }
+      function readPref() {
+        try {
+          var saved = window.localStorage.getItem(KEY);
+          // Dark-first for first visits (premium AI look); saved prefs always win.
+          return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'dark';
+        } catch (e) {
+          return 'dark';
+        }
+      }
+      var pref = readPref();
+      var resolved = resolve(pref);
+      document.documentElement.setAttribute('data-theme', resolved);
+      document.documentElement.style.colorScheme = resolved;
+      window.__NEXORA_THEME_BOOT__ = { key: KEY, resolve: resolve, readPref: readPref };
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/variables.css" />
+  <link rel="stylesheet" href="/assets/css/reset.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/dashboard.css" />
+  <link rel="stylesheet" href="/assets/css/recommendations.css" />
+  <link rel="stylesheet" href="/assets/css/next-action.css" />
+  <link rel="stylesheet" href="/assets/css/assistant.css" />
+  <link rel="stylesheet" href="/assets/css/ab-testing.css" />
+  <link rel="stylesheet" href="/assets/css/evaluation.css" />
+  <link rel="stylesheet" href="/assets/css/responsive.css" />
+  <link rel="stylesheet" href="/assets/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/assets/css/premium-motion.css" />
+  <script src="/assets/vendor/plotly.min.js" defer></script>
+</head>
+<body>
+  <div id="nx-scroll-progress" aria-hidden="true"></div>
+  <div class="nx-lg-ambient" aria-hidden="true">
+    <div class="nx-orb-layer">
+      <span class="nx-orb nx-orb-a"></span>
+      <span class="nx-orb nx-orb-b"></span>
+      <span class="nx-orb nx-orb-c"></span>
+    </div>
+  </div>
+  <div class="nx-grain" aria-hidden="true"></div>
+  <a href="#nx-main" class="nx-skip-link">Skip to main content</a>
+  <div class="nx-shell">
+    <div id="nx-backdrop" class="nx-backdrop" aria-hidden="true"></div>
+
+    <aside id="nx-sidebar" class="nx-sidebar" aria-label="Primary navigation">
+      <div class="nx-brand">
+        <div class="nx-brand-inner">
+          <div class="nx-brand-mark" aria-hidden="true">
+            <img src="/assets/images/nexora-logo.svg" alt="" width="32" height="32" style="display:block;width:100%;height:100%;border-radius:inherit;" />
+          </div>
+          <div>
+            <div class="nx-brand-title">NEXORA AI</div>
+            <div class="nx-brand-tagline">Predict. Personalize. Recommend. Optimize.</div>
+          </div>
+        </div>
+        <button id="nx-drawer-close" class="nx-drawer-close" type="button" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nx-nav-label">Platform</div>
+      <nav class="nx-nav" id="nx-nav">
+        <a href="#dashboard" class="nx-nav-link is-active" data-route="dashboard">
+          <svg class="nx-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#recommendations" class="nx-nav-link" data-route="recommendations">
+          <svg class="nx-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+          </svg>
+          <span>Recommendations</span>
+        </a>
+        <a href="#next-action" class="nx-nav-link" data-route="next-action">
+          <svg class="nx-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>Next-Best-Action</span>
+        </a>
+        <a href="#assistant" class="nx-nav-link" data-route="assistant">
+          <svg class="nx-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>AI Shopping Assistant</span>
+        </a>
+        <a href="#ab-testing" class="nx-nav-link" data-route="ab-testing">
+          <svg class="nx-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 3h6"></path>
+            <path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path>
+          </svg>
+          <span>A/B Testing</span>
+        </a>
+        <a href="#evaluation" class="nx-nav-link" data-route="evaluation">
+          <svg class="nx-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Model Evaluation</span>
+        </a>
+      </nav>
+
+      <div class="nx-sidebar-footer">
+        <strong>Data Provenance</strong><br />
+        Analytics &amp; Rankers: <strong>UCI Online Retail</strong><br />
+        Session NBA &amp; Telemetry: <strong>Synthetic</strong>
+        <div class="nx-sidebar-version">
+          <span>v1.0.0 · FastAPI + SQLite</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="nx-main-wrap">
+      <header class="nx-topbar">
+        <div class="nx-topbar-left">
+          <button id="nx-menu-btn" class="nx-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nx-sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="nx-breadcrumb" aria-label="Breadcrumb">
+            <span class="nx-breadcrumb-root">NEXORA AI</span>
+            <span class="nx-breadcrumb-sep" aria-hidden="true">/</span>
+            <span id="nx-topbar-title" class="nx-breadcrumb-current">Dashboard</span>
+          </div>
+        </div>
+        <div class="nx-topbar-right">
+          <div id="nx-theme-switch" class="nx-theme-switch" role="group" aria-label="Color theme">
+            <button type="button" class="nx-theme-btn" data-theme-pref="light" aria-pressed="false" title="Light theme">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="12" y1="2" x2="12" y2="4"></line>
+                <line x1="12" y1="20" x2="12" y2="22"></line>
+                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+                <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+                <line x1="2" y1="12" x2="4" y2="12"></line>
+                <line x1="20" y1="12" x2="22" y2="12"></line>
+                <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+                <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+              </svg>
+              <span>Light</span>
+            </button>
+            <button type="button" class="nx-theme-btn is-active" data-theme-pref="dark" aria-pressed="true" title="Dark theme">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span>Dark</span>
+            </button>
+            <button type="button" class="nx-theme-btn" data-theme-pref="system" aria-pressed="false" title="Match system theme">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span>System</span>
+            </button>
+          </div>
+          <button id="nx-health-pill" class="nx-status-pill nx-status-checking" type="button" title="Click to refresh backend health status">
+            <span class="nx-dot" aria-hidden="true"></span>
+            <span id="nx-health-text">Checking API…</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="nx-main" class="nx-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="nx-toast-container" class="nx-toast-container" aria-live="polite"></div>
+  <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+/* Phase 10.4.3: Premium AI Shopping Assistant Workspace */
+
+.nx-ast-workspace {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: var(--nx-space-5);
+  align-items: start;
+}
+
+/* Left Settings Rail */
+.nx-ast-rail {
+  min-width: 0;
+}
+
+.nx-ast-settings-details {
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius);
+  box-shadow: var(--nx-shadow-sm);
+  overflow: hidden;
+}
+
+.nx-ast-settings-summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--nx-space-4);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--nx-text);
+  list-style: none;
+  border-bottom: 1px solid transparent;
+}
+
+.nx-ast-settings-details[open] .nx-ast-settings-summary {
+  border-bottom-color: var(--nx-border);
+}
+
+.nx-ast-settings-summary::after {
+  content: '▸';
+  font-size: 0.85em;
+  color: var(--nx-muted);
+  transition: transform var(--nx-duration) var(--nx-ease);
+}
+
+.nx-ast-settings-details[open] .nx-ast-settings-summary::after {
+  transform: rotate(90deg);
+}
+
+.nx-ast-settings-body {
+  padding: var(--nx-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-4);
+}
+
+.nx-ast-rail-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-2);
+}
+
+.nx-ast-rail-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: var(--nx-muted);
+}
+
+.nx-ast-disclosure-note {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--nx-muted);
+  padding-top: var(--nx-space-3);
+  border-top: 1px solid var(--nx-border-subtle);
+  margin: 0;
+}
+
+/* Right Conversation Workspace */
+.nx-chat-box {
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius);
+  box-shadow: var(--nx-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.nx-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nx-space-3);
+  flex-wrap: wrap;
+  padding: 12px var(--nx-space-5);
+  border-bottom: 1px solid var(--nx-border);
+  background: var(--nx-surface);
+}
+
+.nx-chat-header-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--nx-text);
+}
+
+.nx-chat-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nx-chat-stream {
+  min-height: 400px;
+  max-height: min(74vh, 800px);
+  overflow-y: auto;
+  padding: var(--nx-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-4);
+  background: var(--nx-chat-bg);
+}
+
+/* Empty State & Prompt Chips */
+.nx-ast-empty {
+  margin: auto 0;
+  padding: var(--nx-space-6) var(--nx-space-4);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nx-space-3);
+}
+
+.nx-ast-empty-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--nx-text);
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.nx-ast-empty-desc {
+  font-size: var(--nx-text-sm);
+  color: var(--nx-text-secondary);
+  max-width: 46ch;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.nx-ast-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.nx-ast-composer-prompts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px var(--nx-space-5) 0;
+  border-top: 1px solid var(--nx-border-subtle);
+  background: var(--nx-surface);
+}
+
+.nx-ast-prompts-label {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--nx-muted);
+}
+
+.nx-prompt-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--nx-border);
+  background: var(--nx-surface-alt);
+  color: var(--nx-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--nx-duration) var(--nx-ease),
+    background-color var(--nx-duration) var(--nx-ease),
+    color var(--nx-duration) var(--nx-ease);
+}
+
+.nx-prompt-chip:hover {
+  border-color: var(--nx-primary);
+  background: var(--nx-primary-soft);
+  color: var(--nx-primary);
+}
+
+.nx-prompt-chip:focus-visible {
+  outline: 2px solid var(--nx-primary);
+  outline-offset: 2px;
+}
+
+/* Messages */
+.nx-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 82%;
+}
+
+.nx-msg-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.nx-msg-assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 100%;
+}
+
+.nx-msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  color: var(--nx-muted);
+}
+
+.nx-bubble {
+  padding: 12px 15px;
+  border-radius: var(--nx-radius);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.nx-msg-user .nx-bubble {
+  background: var(--nx-primary-solid);
+  color: var(--nx-on-primary);
+  border-bottom-right-radius: 4px;
+}
+
+.nx-msg-assistant .nx-bubble {
+  background: var(--nx-surface);
+  color: var(--nx-text);
+  border: 1px solid var(--nx-border);
+  border-bottom-left-radius: 4px;
+  max-width: 78ch;
+}
+
+/* Product Result Groups & Compact Rows */
+.nx-msg-block {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: var(--nx-radius);
+  background: var(--nx-surface);
+  border: 1px solid var(--nx-border);
+  width: 100%;
+}
+
+.nx-msg-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--nx-text);
+}
+
+.nx-ast-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nx-ast-product-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--nx-border-subtle);
+  border-radius: var(--nx-radius-sm);
+  background: var(--nx-surface-alt);
+  min-width: 0;
+}
+
+.nx-ast-product-row .nx-product-media-thumb {
+  width: 56px;
+  height: 56px;
+}
+
+.nx-ast-product-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nx-ast-product-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--nx-text);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.nx-ast-product-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  color: var(--nx-muted);
+}
+
+.nx-ast-product-metrics {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.nx-ast-metric-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--nx-muted);
+}
+
+.nx-ast-metric-val {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--nx-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Composer */
+.nx-chat-form {
+  display: flex;
+  gap: 10px;
+  padding: 12px var(--nx-space-5) 14px;
+  background: var(--nx-surface);
+}
+
+.nx-chat-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .nx-ast-workspace {
+    grid-template-columns: 1fr;
+    gap: var(--nx-space-4);
+  }
+
+  .nx-chat-stream {
+    max-height: none;
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nx-chat-header,
+  .nx-ast-composer-prompts,
+  .nx-chat-form {
+    padding-left: var(--nx-space-4);
+    padding-right: var(--nx-space-4);
+  }
+
+  .nx-chat-stream {
+    padding: var(--nx-space-4);
+  }
+
+  .nx-chat-form {
+    flex-direction: column;
+  }
+
+  .nx-msg-user {
+    max-width: 94%;
+  }
+}
+
+@media (max-width: 540px) {
+  .nx-ast-product-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .nx-ast-product-row .nx-product-media-thumb {
+    width: 52px;
+    height: 52px;
+  }
+
+  .nx-ast-product-metrics {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    text-align: left;
+    padding-top: 6px;
+    border-top: 1px solid var(--nx-border-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-ast-settings-summary::after,
+  .nx-prompt-chip {
+    transition: none;
+  }
+}

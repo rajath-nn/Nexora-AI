@@ -1,0 +1,417 @@
+/*
+ * True OLED Dark & Daylight Pearl Liquid Glass Design Layer for NEXORA AI
+ * Combines HM-dev3/liquid-glass optical polarity & Fresnel rims with
+ * Zerowing UI Bento compositor-only staggered motion (transform, opacity, filter).
+ */
+
+@keyframes nxGlassEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes nxAmbientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-1.5%, 1.5%, 0) scale(1.03);
+  }
+}
+
+/* Rounded Geometric Sans Typography */
+:root {
+  --nx-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Daylight Pearl Liquid Glass Tokens */
+  --lg-surface-bg: rgba(255, 255, 255, 0.68);
+  --lg-surface-bg-hover: rgba(255, 255, 255, 0.82);
+  --lg-surface-alt-bg: rgba(241, 241, 236, 0.64);
+  --lg-surface-border-outer: rgba(23, 26, 34, 0.09);
+  --lg-rim-top: rgba(255, 255, 255, 0.92);
+  --lg-inner-edge: rgba(255, 255, 255, 0.45);
+  --lg-shadow: 0 8px 28px rgba(23, 26, 34, 0.06), 0 1px 2px rgba(23, 26, 34, 0.04);
+  --lg-shadow-hover: 0 14px 36px rgba(23, 26, 34, 0.09), 0 2px 6px rgba(23, 26, 34, 0.05);
+  --lg-sheen: rgba(255, 255, 255, 0.55);
+  --lg-topbar-bg: rgba(255, 255, 255, 0.72);
+  --lg-sidebar-bg: rgba(21, 24, 32, 0.90);
+  --lg-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* True OLED Dark Theme (Obsidian Crystal Polarity) */
+[data-theme='dark'] {
+  --nx-bg: #000000;
+  --nx-surface: #0a0b0f;
+  --nx-surface-alt: #11131a;
+  --nx-surface-hover: #181b25;
+  --nx-sidebar: #050608;
+  --nx-sidebar-border: rgba(255, 255, 255, 0.08);
+  --nx-topbar-bg: rgba(5, 6, 9, 0.68);
+  --nx-border: rgba(255, 255, 255, 0.11);
+  --nx-border-subtle: rgba(255, 255, 255, 0.06);
+  --nx-border-strong: rgba(255, 255, 255, 0.22);
+  --nx-table-row-hover: rgba(122, 115, 255, 0.09);
+  --nx-media-bg: #0c0d12;
+  --nx-chat-bg: transparent;
+  --nx-skeleton-from: rgba(255, 255, 255, 0.04);
+  --nx-skeleton-mid: rgba(255, 255, 255, 0.09);
+
+  --lg-surface-bg: rgba(13, 15, 22, 0.60);
+  --lg-surface-bg-hover: rgba(20, 23, 33, 0.76);
+  --lg-surface-alt-bg: rgba(20, 23, 33, 0.52);
+  --lg-surface-border-outer: rgba(255, 255, 255, 0.11);
+  --lg-rim-top: rgba(255, 255, 255, 0.20);
+  --lg-inner-edge: rgba(255, 255, 255, 0.04);
+  --lg-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 1px 2px rgba(0, 0, 0, 0.45);
+  --lg-shadow-hover: 0 20px 52px rgba(0, 0, 0, 0.80), 0 2px 10px rgba(122, 115, 255, 0.12);
+  --lg-sheen: rgba(255, 255, 255, 0.10);
+  --lg-topbar-bg: rgba(5, 6, 9, 0.68);
+  --lg-sidebar-bg: rgba(5, 6, 9, 0.84);
+}
+
+/* Ambient Luminous Backdrop (Full-bleed behind OLED glass) */
+.nx-lg-ambient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 75% 60% at 14% 8%, rgba(99, 91, 219, 0.11), transparent 70%),
+    radial-gradient(ellipse 65% 58% at 88% 18%, rgba(2, 132, 199, 0.09), transparent 68%),
+    radial-gradient(ellipse 70% 58% at 74% 88%, rgba(22, 160, 133, 0.08), transparent 70%),
+    radial-gradient(ellipse 58% 50% at 22% 85%, rgba(99, 91, 219, 0.06), transparent 65%);
+}
+
+[data-theme='dark'] .nx-lg-ambient::before {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  background:
+    radial-gradient(ellipse 52% 44% at 18% 14%, rgba(122, 115, 255, 0.24), transparent 68%),
+    radial-gradient(ellipse 46% 42% at 84% 18%, rgba(56, 189, 248, 0.16), transparent 66%),
+    radial-gradient(ellipse 50% 46% at 72% 84%, rgba(45, 212, 191, 0.14), transparent 68%),
+    radial-gradient(ellipse 42% 38% at 24% 82%, rgba(168, 85, 247, 0.12), transparent 64%);
+  animation: nxAmbientDrift 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+[data-theme='dark'] .nx-lg-ambient {
+  background: #000000;
+}
+
+.nx-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Frosted Topbar & True OLED Sidebar */
+.nx-topbar {
+  background: var(--lg-topbar-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--lg-surface-border-outer);
+  box-shadow: inset 0 -1px 0 var(--lg-inner-edge), var(--nx-shadow-xs);
+}
+
+.nx-sidebar {
+  background: var(--lg-sidebar-bg);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.nx-nav-link {
+  border-radius: 10px;
+  transition: background-color 200ms var(--lg-spring),
+    color 200ms var(--lg-spring),
+    box-shadow 200ms var(--lg-spring),
+    transform 200ms var(--lg-spring);
+}
+
+.nx-nav-link.is-active {
+  background: linear-gradient(135deg, rgba(122, 115, 255, 0.30), rgba(56, 189, 248, 0.14));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 18px rgba(0, 0, 0, 0.35);
+  border-left-color: var(--nx-sidebar-active-border);
+}
+
+.nx-brand-mark {
+  border-radius: 10px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 14px var(--nx-primary-shadow);
+}
+
+.nx-sidebar-footer {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Core Liquid Glass Slabs */
+.nx-card,
+.nx-kpi-card,
+.nx-chart-card,
+.nx-benchmark-card,
+.nx-rec-toolbar-card,
+.nx-product-card,
+.nx-chat-box,
+.nx-ast-settings-details,
+.nx-banner,
+.nx-details,
+.nx-toast,
+.nx-table-wrap,
+.nx-empty,
+.nx-error {
+  position: relative;
+  background: var(--lg-surface-bg);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid var(--lg-surface-border-outer);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 0 0 1px var(--lg-inner-edge),
+    var(--lg-shadow);
+  transition: background-color 240ms var(--lg-spring),
+    border-color 240ms var(--lg-spring),
+    box-shadow 240ms var(--lg-spring),
+    transform 240ms var(--lg-spring);
+}
+
+.nx-benchmark-card {
+  border-top: 2px solid var(--nx-primary);
+}
+
+.nx-banner {
+  border-left-width: 3px;
+}
+
+.nx-error {
+  background: var(--nx-danger-soft);
+  border-color: var(--nx-danger-border);
+}
+
+.nx-stat-strip {
+  border-radius: 14px;
+  border: 1px solid var(--lg-surface-border-outer);
+  box-shadow: inset 0 1px 0 var(--lg-rim-top), var(--lg-shadow);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+}
+
+.nx-stat-cell {
+  background: var(--lg-surface-bg);
+}
+
+.nx-stat-cell:hover {
+  background: var(--lg-surface-bg-hover);
+}
+
+.nx-benchmark-metric {
+  background: var(--lg-surface-alt-bg);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 var(--lg-rim-top);
+}
+
+/* Staggered Compositor-Only Entrance Animations */
+.nx-kpi-card,
+.nx-product-card {
+  animation: nxGlassEnter 360ms var(--lg-spring) both;
+}
+
+.nx-kpi-card:nth-child(2),
+.nx-product-card:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.nx-kpi-card:nth-child(3),
+.nx-product-card:nth-child(3) {
+  animation-delay: 90ms;
+}
+
+.nx-kpi-card:nth-child(4) {
+  animation-delay: 135ms;
+}
+
+/* Optical Specular Hover Sheen */
+.nx-card:hover,
+.nx-kpi-card:hover,
+.nx-chart-card:hover,
+.nx-product-card:hover {
+  background: var(--lg-surface-bg-hover);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 0 0 1px var(--lg-inner-edge),
+    var(--lg-shadow-hover);
+}
+
+.nx-kpi-card::after,
+.nx-product-card::after,
+.nx-benchmark-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
+    var(--lg-sheen),
+    transparent 65%
+  );
+  transition: opacity 220ms ease;
+}
+
+.nx-kpi-card:hover::after,
+.nx-product-card:hover::after,
+.nx-benchmark-card:hover::after {
+  opacity: 1;
+}
+
+/* Tables on True OLED Glass */
+[data-theme='dark'] .nx-table th {
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme='dark'] .nx-table td {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Liquid Glass Pill Controls, Buttons & Inputs */
+.nx-theme-switch,
+.nx-rec-mode-tabs {
+  background: var(--lg-surface-alt-bg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-radius: 12px;
+  border: 1px solid var(--lg-surface-border-outer);
+  box-shadow: inset 0 1px 0 var(--lg-rim-top);
+}
+
+.nx-theme-btn.is-active,
+.nx-mode-btn.is-active {
+  background: var(--lg-surface-bg-hover);
+  border-radius: 9px;
+  box-shadow: inset 0 1px 0 var(--lg-rim-top), 0 2px 10px rgba(0, 0, 0, 0.14);
+}
+
+.nx-btn {
+  border-radius: 10px;
+  transition: background-color 200ms var(--lg-spring),
+    border-color 200ms var(--lg-spring),
+    box-shadow 200ms var(--lg-spring),
+    transform 200ms var(--lg-spring);
+}
+
+.nx-btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 4px 16px var(--nx-primary-shadow);
+}
+
+.nx-btn-primary:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 8px 24px var(--nx-primary-shadow);
+}
+
+.nx-btn-secondary {
+  background: var(--lg-surface-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 var(--lg-rim-top);
+}
+
+.nx-badge,
+.nx-status-pill {
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.nx-input,
+.nx-select {
+  background: var(--lg-surface-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 var(--lg-rim-top);
+}
+
+[data-theme='dark'] .nx-select option {
+  background: #0a0b0f;
+  color: #f3f4f6;
+}
+
+/* Assistant Chat Glass Refinement */
+.nx-chat-header {
+  background: var(--lg-surface-bg);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+}
+
+.nx-chat-stream {
+  background: transparent;
+}
+
+.nx-msg-user .nx-bubble {
+  background: linear-gradient(135deg, rgba(122, 115, 255, 0.90), rgba(91, 83, 214, 0.94));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 18px rgba(99, 91, 219, 0.28);
+}
+
+.nx-msg-assistant .nx-bubble,
+.nx-msg-block {
+  background: var(--lg-surface-bg);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--lg-surface-border-outer);
+  box-shadow: inset 0 1px 0 var(--lg-rim-top);
+}
+
+.nx-ast-product-row {
+  background: var(--lg-surface-alt-bg);
+  border: 1px solid var(--lg-surface-border-outer);
+  border-radius: 10px;
+}
+
+.nx-ast-prompt-btn {
+  background: var(--lg-surface-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 var(--lg-rim-top);
+  transition: transform 180ms var(--lg-spring), border-color 180ms ease, background-color 180ms ease;
+}
+
+.nx-ast-prompt-btn:hover {
+  transform: translateY(-1px);
+  background: var(--lg-surface-bg-hover);
+}
+
+.nx-nba-json {
+  background: var(--lg-surface-alt-bg);
+  border-color: var(--lg-surface-border-outer);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-lg-ambient::before {
+    animation: none;
+  }
+  .nx-kpi-card,
+  .nx-product-card {
+    animation: none;
+  }
+  .nx-kpi-card::after,
+  .nx-product-card::after,
+  .nx-benchmark-card::after {
+    display: none;
+  }
+}
